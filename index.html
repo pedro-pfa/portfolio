@@ -3,49 +3,69 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfólio profissional de Pedro Firmino Afonso - Estudante de Engenharia Informática e Desenvolvedor" />
 
     <!-- ======================================== -->
-    <!-- TÍTULO                                   -->
+    <!-- SEO & OPEN GRAPH                          -->
     <!-- ======================================== -->
-    <title>Pedro Firmino Afonso | Portfólio</title>
+    <title>Pedro Firmino Afonso | Full-Stack Developer</title>
+    <meta name="description" content="Pedro Firmino Afonso — Full-Stack Developer angolano. Especializado em C#/.NET, Windows Forms e desenvolvimento web moderno (JavaScript, HTML, CSS). Estudante de Engenharia Informática." />
+    <meta name="author" content="Pedro Firmino Afonso" />
+    <meta name="keywords" content="Pedro Firmino Afonso, Full-Stack Developer, C#, .NET, React Native, JavaScript, Angola, Desenvolvedor" />
+
+    <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
+    <meta property="og:title" content="Pedro Firmino Afonso | Full-Stack Developer" />
+    <meta property="og:description" content="Portfólio profissional — C#/.NET, Web e Mobile. Disponível para oportunidades." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.com/pedro-pfa" />
+    <meta property="og:image" content="assets/images/pedro.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pedro Firmino Afonso | Full-Stack Developer" />
+    <meta name="twitter:description" content="Portfólio profissional — C#/.NET, Web e Mobile." />
 
     <!-- Font Awesome (ícones) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
-    <!-- Google Fonts (Inter) -->
+    <!-- Google Fonts (Inter + JetBrains Mono para código) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
-    <!-- Nosso CSS -->
+    <!-- CSS principal -->
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
     <!-- ========================================== -->
+    <!-- BARRA DE PROGRESSO DE SCROLL               -->
+    <!-- ========================================== -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
     <!-- HEADER + NAVEGAÇÃO                         -->
     <!-- ========================================== -->
     <header class="header" id="header">
         <div class="container header-container">
-            <a href="#" class="logo">Pedro<span class="logo-dot">.</span></a>
+            <a href="#hero" class="logo" aria-label="Início">Pedro<span class="logo-dot">.</span></a>
 
-            <nav class="nav" id="nav">
+            <nav class="nav" id="nav" aria-label="Navegação principal">
                 <ul class="nav-list">
                     <li><a href="#sobre" class="nav-link">Sobre</a></li>
                     <li><a href="#tecnologias" class="nav-link">Tecnologias</a></li>
                     <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="#experiencia" class="nav-link">Experiência</a></li>
                     <li><a href="#contacto" class="nav-link">Contacto</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro">
                     <i class="fas fa-moon" id="themeIcon"></i>
                 </button>
 
-                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
                     <i class="fas fa-bars" id="menuIcon"></i>
                 </button>
             </div>
@@ -58,25 +78,56 @@
         <!-- HERO / APRESENTAÇÃO                        -->
         <!-- ========================================== -->
         <section class="hero" id="hero">
+            <div class="hero-bg-grid" aria-hidden="true"></div>
             <div class="container hero-container">
                 <div class="hero-content">
-                    <span class="hero-badge">Desenvolvedor em formação</span>
+                    <span class="hero-badge">
+                        <span class="badge-dot"></span> Disponível para oportunidades
+                    </span>
+
                     <h1 class="hero-title">
-                        Olá, eu sou<br />
+                        Olá, sou <br />
                         <span class="hero-name">Pedro Firmino Afonso</span>
                     </h1>
-                    <p class="hero-description">
-                        Estudante de Engenharia Informática e desenvolvedor em formação,
-                        com experiência prática em C#/.NET e desenvolvimento de sistemas,
-                        atualmente aprofundando conhecimentos em React Native.
+
+                    <p class="hero-role">
+                        <span class="role-prefix">&lt;</span>
+                        Full-Stack Developer
+                        <span class="role-suffix">/&gt;</span>
                     </p>
+
+                    <p class="hero-description">
+                        Desenvolvo soluções completas — do <strong>backend em C#/.NET</strong> ao
+                        <strong>frontend moderno em JavaScript</strong>, passando por aplicações
+                        desktop com Windows Forms e projetos mobile em React Native.
+                        Foco em código limpo, performance e experiência do utilizador.
+                    </p>
+
                     <div class="hero-buttons">
                         <a href="#projetos" class="btn btn-primary">
                             <i class="fas fa-code"></i> Ver Projetos
                         </a>
                         <a href="#contacto" class="btn btn-secondary">
-                            <i class="fas fa-paper-plane"></i> Contacto
+                            <i class="fas fa-paper-plane"></i> Contactar
                         </a>
+                        <a href="https://github.com/pedro-pfa" target="_blank" rel="noopener" class="btn btn-ghost">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+
+                    <div class="hero-social-proof">
+                        <div class="proof-item">
+                            <i class="fas fa-code-branch"></i>
+                            <span><strong>+8</strong> projetos</span>
+                        </div>
+                        <div class="proof-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span><strong>10+</strong> tecnologias</span>
+                        </div>
+                        <div class="proof-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span><strong>3.º ano</strong> Eng. Informática</span>
+                        </div>
                     </div>
                 </div>
 
@@ -85,8 +136,13 @@
                         <img src="assets/images/pedro.png" alt="Pedro Firmino Afonso" class="avatar-image" />
                     </div>
                     <div class="hero-ring"></div>
+                    <div class="hero-ring hero-ring-2"></div>
                 </div>
             </div>
+
+            <a href="#sobre" class="scroll-indicator" aria-label="Rolar para baixo">
+                <i class="fas fa-chevron-down"></i>
+            </a>
         </section>
 
         <!-- ========================================== -->
@@ -104,18 +160,19 @@
                     <div class="sobre-texto">
                         <p>
                             Sou <strong>Pedro Firmino Afonso</strong>, angolano, 20 anos, natural de Icolo e Bengo.
-                            Atualmente estou no <strong>3.º ano de Engenharia Informática</strong> e possuo
-                            formação profissional em Informática.
+                            Atualmente no <strong>3.º ano de Engenharia Informática</strong>, com formação
+                            profissional em Informática.
                         </p>
                         <p>
                             <strong>Gosto de criar soluções onde muitos não veem.</strong> Tenho paixão por
-                            ajudar pessoas através da tecnologia e ver meus conhecimentos sendo colocados
-                            em prática para resolver problemas reais.
+                            ajudar pessoas através da tecnologia e ver os meus conhecimentos aplicados
+                            na resolução de problemas reais — desde sistemas de gestão escolar a
+                            aplicações web e mobile.
                         </p>
                         <p>
-                            Meu objetivo profissional é encontrar uma oportunidade de emprego onde eu possa
-                            aplicar e expandir meus conhecimentos, contribuindo ativamente para o
-                            desenvolvimento de soluções inovadoras.
+                            Como <strong>Full-Stack Developer</strong>, trabalho tanto no backend
+                            (C#, .NET, SQL) como no frontend (JavaScript, HTML, CSS, React Native),
+                            o que me permite entregar soluções completas e integradas.
                         </p>
 
                         <div class="sobre-info">
@@ -125,26 +182,30 @@
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-graduation-cap"></i>
-                                <span>3.º Ano - Engenharia Informática</span>
+                                <span>3.º Ano — Engenharia Informática</span>
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-certificate"></i>
                                 <span>Curso Profissional de Informática</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Disponível para projetos &amp; oportunidades</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="sobre-stats">
                         <div class="stat-card">
-                            <span class="stat-number">3</span>
+                            <span class="stat-number" data-count="3">0</span>
                             <span class="stat-label">Anos de Estudo</span>
                         </div>
                         <div class="stat-card">
-                            <span class="stat-number">+5</span>
+                            <span class="stat-number" data-count="8">0</span>
                             <span class="stat-label">Projetos</span>
                         </div>
                         <div class="stat-card">
-                            <span class="stat-number">10+</span>
+                            <span class="stat-number" data-count="10">0</span>
                             <span class="stat-label">Tecnologias</span>
                         </div>
                     </div>
@@ -163,15 +224,15 @@
                     <div class="section-divider"></div>
                 </div>
 
-                <p class="tecnologias-subtitle">
-                    Tecnologias que utilizo no meu dia a dia, organizadas por áreas de atuação.
+                <p class="section-subtitle">
+                    Tecnologias que utilizo no dia a dia, organizadas por áreas de atuação.
                 </p>
 
                 <div class="tecnologias-grid">
-                    <!-- Grupo: Backend & Desktop -->
+                    <!-- Backend & Desktop -->
                     <div class="tech-group">
                         <h3 class="tech-group-title">
-                            <i class="fas fa-server"></i> Backend & Desktop
+                            <i class="fas fa-server"></i> Backend &amp; Desktop
                         </h3>
                         <div class="tech-items">
                             <span class="tech-item">C#</span>
@@ -183,28 +244,31 @@
                         </div>
                     </div>
 
-                    <!-- Grupo: Frontend & Mobile -->
+                    <!-- Frontend & Mobile -->
                     <div class="tech-group">
                         <h3 class="tech-group-title">
-                            <i class="fas fa-mobile-alt"></i> Frontend & Mobile
+                            <i class="fas fa-mobile-alt"></i> Frontend &amp; Mobile
                         </h3>
                         <div class="tech-items">
                             <span class="tech-item">React Native</span>
                             <span class="tech-item">JavaScript</span>
                             <span class="tech-item">HTML5</span>
                             <span class="tech-item">CSS3</span>
+                            <span class="tech-item">Responsive Design</span>
                         </div>
                     </div>
 
-                    <!-- Grupo: Outras -->
+                    <!-- Ferramentas -->
                     <div class="tech-group">
                         <h3 class="tech-group-title">
-                            <i class="fas fa-tools"></i> Ferramentas & Outras
+                            <i class="fas fa-tools"></i> Ferramentas &amp; Outras
                         </h3>
                         <div class="tech-items">
                             <span class="tech-item">Git</span>
+                            <span class="tech-item">GitHub</span>
                             <span class="tech-item">C</span>
                             <span class="tech-item">C++</span>
+                            <span class="tech-item">Netlify</span>
                         </div>
                     </div>
                 </div>
@@ -212,9 +276,9 @@
                 <div class="tech-obs">
                     <p>
                         <i class="fas fa-info-circle"></i>
-                        <strong>Nota:</strong> Tenho experiência prática principalmente com
-                        <strong>C#, Windows Forms e .NET</strong>. Atualmente estou aprofundando
-                        meus conhecimentos em <strong>React Native</strong>.
+                        <strong>Foco atual:</strong> experiência prática em
+                        <strong>C#, Windows Forms e .NET</strong>, com aprofundamento contínuo em
+                        <strong>React Native</strong> e desenvolvimento web moderno.
                     </p>
                 </div>
             </div>
@@ -231,14 +295,13 @@
                     <div class="section-divider"></div>
                 </div>
 
-                <p class="projetos-subtitle">
-                    Conheça alguns dos projetos que desenvolvi. O principal destaque é o
-                    <strong>Software de Gerenciamento Escolar</strong>, mas também tenho
-                    projetos web publicados e em constante evolução.
+                <p class="section-subtitle">
+                    Seleção de projetos que desenvolvi — do sistema de gestão escolar a aplicações web.
+                    Todos disponíveis no <a href="https://github.com/pedro-pfa" target="_blank" rel="noopener" class="inline-link">GitHub</a>.
                 </p>
 
                 <!-- ====== PROJETO PRINCIPAL ====== -->
-                <div class="projeto-card projeto-destaque">
+                <article class="projeto-card projeto-destaque">
                     <div class="projeto-header">
                         <div class="projeto-icon">
                             <i class="fas fa-school"></i>
@@ -246,68 +309,70 @@
                         <div class="projeto-tags">
                             <span class="tag tag-destaque">Destaque</span>
                             <span class="tag tag-csharp">C#</span>
-                            <span class="tag tag-wfa">WFA</span>
+                            <span class="tag tag-wfa">WinForms</span>
                             <span class="tag tag-dotnet">.NET</span>
                         </div>
                     </div>
 
-                    <h3 class="projeto-title">Software de Gerenciamento Escolar</h3>
+                    <h3 class="projeto-title">MixZone-EduZone — Sistema de Gestão Escolar</h3>
                     <p class="projeto-description">
                         Sistema completo para gestão de instituições de ensino, desenvolvido com
                         <strong>C# e Windows Forms</strong>. Permite o cadastro e gerenciamento de
-                        alunos, professores, turmas, disciplinas, salas, períodos e muito mais.
+                        alunos, professores, turmas, disciplinas, salas e períodos.
                     </p>
 
                     <div class="projeto-features">
                         <h4>Funcionalidades principais:</h4>
                         <ul>
-                            <li><i class="fas fa-check-circle"></i> Cadastro de alunos, professores, salas, turmas, disciplinas</li>
+                            <li><i class="fas fa-check-circle"></i> Cadastro de alunos, professores, salas, turmas e disciplinas</li>
                             <li><i class="fas fa-check-circle"></i> Gestão de períodos, classes e informações da escola</li>
-                            <li><i class="fas fa-check-circle"></i> Geração de documentos: declarações com/sem notas, histórico escolar</li>
+                            <li><i class="fas fa-check-circle"></i> Geração de declarações com/sem notas e histórico escolar</li>
                             <li><i class="fas fa-check-circle"></i> Relatórios em PDF e visualização interna</li>
-                            <li><i class="fas fa-check-circle"></i> Relatórios: salas, períodos, alunos, alunos por turma/classe/sala</li>
+                            <li><i class="fas fa-check-circle"></i> Relatórios: salas, períodos, alunos por turma/classe/sala</li>
                         </ul>
                     </div>
 
                     <div class="projeto-links">
-                        <a href="https://github.com/pedrofirminoafonso25-prog/MixZone-EduZone" target="_blank" class="btn btn-github">
+                        <a href="https://github.com/pedro-pfa/MixZone-EduZone" target="_blank" rel="noopener" class="btn btn-github">
                             <i class="fab fa-github"></i> Ver no GitHub
                         </a>
-                        <!-- <a href="#" class="btn btn-demo">Ver Demo</a> -->
                     </div>
-                </div>
+                </article>
 
                 <!-- ====== OUTROS PROJETOS ====== -->
                 <div class="projetos-grid">
 
-                    <!-- Projeto: EduZoneSOFT -->
-                    <div class="projeto-card projeto-secundario">
+                    <!-- EduZoneSOFT -->
+                    <article class="projeto-card projeto-secundario">
                         <div class="projeto-icon">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
                         <h3 class="projeto-title">EduZoneSOFT</h3>
                         <p class="projeto-description">
-                            Outro projeto de gestão escolar com foco em diferentes módulos e funcionalidades complementares.
+                            Sistema de gestão escolar com módulos complementares — foco em alunos,
+                            professores, turmas e horários.
                         </p>
                         <div class="projeto-tags">
                             <span class="tag tag-csharp">C#</span>
-                            <span class="tag tag-wfa">WFA</span>
+                            <span class="tag tag-wfa">WinForms</span>
                         </div>
-                        <a href="https://github.com/pedrofirminoafonso25-prog/EduZoneSOFT" target="_blank" class="btn btn-github btn-small">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
+                        <div class="projeto-links">
+                            <a href="https://github.com/pedro-pfa/EduZoneSOFT" target="_blank" rel="noopener" class="btn btn-github btn-small">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
 
-                    <!-- Projeto: Gerador de QR Code -->
-                    <div class="projeto-card projeto-secundario">
+                    <!-- Gerador de QR Code -->
+                    <article class="projeto-card projeto-secundario">
                         <div class="projeto-icon">
                             <i class="fas fa-qrcode"></i>
                         </div>
                         <h3 class="projeto-title">Gerador de QR Code</h3>
                         <p class="projeto-description">
-                            Aplicação web leve e responsiva que gera QR Codes instantaneamente
-                            a partir de qualquer URL ou texto. Possui pré-visualização ao vivo,
-                            modo claro/escuro automático e download em PNG ou SVG com um clique.
+                            Aplicação web leve e responsiva que gera QR Codes instantaneamente a partir
+                            de qualquer URL ou texto. Pré-visualização ao vivo, modo claro/escuro
+                            automático e download em PNG ou SVG.
                         </p>
                         <div class="projeto-tags">
                             <span class="tag tag-html">HTML</span>
@@ -315,26 +380,183 @@
                             <span class="tag tag-js">JavaScript</span>
                         </div>
                         <div class="projeto-links">
-                            <a href="https://gerador-qr-mixzone.netlify.app" target="_blank" class="btn btn-primary btn-small">
-                                <i class="fas fa-external-link-alt"></i> Ver Demo
+                            <a href="https://gerador-qr-mixzone.netlify.app" target="_blank" rel="noopener" class="btn btn-primary btn-small">
+                                <i class="fas fa-external-link-alt"></i> Demo
                             </a>
-                            <a href="https://github.com/pedrofirminoafonso25-prog/gerador-qrcode" target="_blank" class="btn btn-github btn-small">
+                            <a href="https://github.com/pedro-pfa/gerador-qrcode" target="_blank" rel="noopener" class="btn btn-github btn-small">
                                 <i class="fab fa-github"></i> GitHub
                             </a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Espaço para mais projetos futuros -->
-                    <div class="projeto-card projeto-placeholder">
+                    <!-- Churrascaria MixZone -->
+                    <article class="projeto-card projeto-secundario">
+                        <div class="projeto-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="projeto-title">Churrascaria MixZone</h3>
+                        <p class="projeto-description">
+                            Site interativo para espaço de vendas de churrasco — vitrine de produtos
+                            e experiência de navegação fluida.
+                        </p>
+                        <div class="projeto-tags">
+                            <span class="tag tag-js">JavaScript</span>
+                            <span class="tag tag-html">HTML</span>
+                            <span class="tag tag-css">CSS</span>
+                        </div>
+                        <div class="projeto-links">
+                            <a href="https://github.com/pedro-pfa/churrascaria-mixzone" target="_blank" rel="noopener" class="btn btn-github btn-small">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Boutique House -->
+                    <article class="projeto-card projeto-secundario">
+                        <div class="projeto-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3 class="projeto-title">Boutique House</h3>
+                        <p class="projeto-description">
+                            Vitrine + loja virtual com foco em apresentação de produtos e
+                            experiência de compra simples e direta.
+                        </p>
+                        <div class="projeto-tags">
+                            <span class="tag tag-js">JavaScript</span>
+                            <span class="tag tag-html">HTML</span>
+                            <span class="tag tag-css">CSS</span>
+                        </div>
+                        <div class="projeto-links">
+                            <a href="https://github.com/pedro-pfa/boutique-house" target="_blank" rel="noopener" class="btn btn-github btn-small">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Farmacia MixZone -->
+                    <article class="projeto-card projeto-secundario">
+                        <div class="projeto-icon">
+                            <i class="fas fa-prescription-bottle-medical"></i>
+                        </div>
+                        <h3 class="projeto-title">Farmácia MixZone</h3>
+                        <p class="projeto-description">
+                            Página web para farmácia — catálogo de produtos e informação de contacto,
+                            com layout responsivo.
+                        </p>
+                        <div class="projeto-tags">
+                            <span class="tag tag-html">HTML</span>
+                            <span class="tag tag-css">CSS</span>
+                        </div>
+                        <div class="projeto-links">
+                            <a href="https://github.com/pedro-pfa/farmacia-mixzone" target="_blank" rel="noopener" class="btn btn-github btn-small">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Restaurante Cardápio -->
+                    <article class="projeto-card projeto-secundario">
+                        <div class="projeto-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="projeto-title">Restaurante Cardápio</h3>
+                        <p class="projeto-description">
+                            Cardápio digital interativo para restaurante — navegação por categorias
+                            e apresentação clara dos pratos.
+                        </p>
+                        <div class="projeto-tags">
+                            <span class="tag tag-js">JavaScript</span>
+                            <span class="tag tag-html">HTML</span>
+                            <span class="tag tag-css">CSS</span>
+                        </div>
+                        <div class="projeto-links">
+                            <a href="https://github.com/pedro-pfa/restaurante-cardapio" target="_blank" rel="noopener" class="btn btn-github btn-small">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Placeholder -->
+                    <article class="projeto-card projeto-placeholder">
                         <div class="projeto-icon">
                             <i class="fas fa-plus-circle"></i>
                         </div>
                         <h3 class="projeto-title">Em breve...</h3>
                         <p class="projeto-description">
-                            Novos projetos em desenvolvimento, especialmente com React Native.
+                            Novos projetos em desenvolvimento, com foco em React Native e
+                            aplicações full-stack.
                         </p>
                         <div class="projeto-tags">
                             <span class="tag tag-react">React Native</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- EXPERIÊNCIA & FORMAÇÃO                     -->
+        <!-- ========================================== -->
+        <section class="experiencia section" id="experiencia">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Percurso</span>
+                    <h2 class="section-title">Experiência &amp; Formação</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2024 — Presente</span>
+                            <h3 class="timeline-title">Desenvolvedor Full-Stack (Freelance / Projetos Pessoais)</h3>
+                            <p class="timeline-description">
+                                Desenvolvimento de sistemas de gestão escolar em C#/.NET, aplicações
+                                web responsivas em JavaScript e projetos mobile em React Native.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tech-item">C#</span>
+                                <span class="tech-item">.NET</span>
+                                <span class="tech-item">JavaScript</span>
+                                <span class="tech-item">React Native</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2023 — Presente</span>
+                            <h3 class="timeline-title">Licenciatura em Engenharia Informática</h3>
+                            <p class="timeline-description">
+                                3.º ano em curso. Foco em programação, bases de dados, engenharia de
+                                software e desenvolvimento de sistemas.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tech-item">Engenharia de Software</span>
+                                <span class="tech-item">Bases de Dados</span>
+                                <span class="tech-item">Algoritmos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Concluído</span>
+                            <h3 class="timeline-title">Curso Profissional de Informática</h3>
+                            <p class="timeline-description">
+                                Formação técnica com bases sólidas em programação, redes e
+                                manutenção de sistemas.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tech-item">Programação</span>
+                                <span class="tech-item">Redes</span>
+                                <span class="tech-item">Sistemas</span>
+                            </div>
                         </div>
                     </div>
 
@@ -353,50 +575,51 @@
                     <div class="section-divider"></div>
                 </div>
 
-                <p class="contacto-subtitle">
-                    Estou aberto a novas oportunidades e conexões. Entre em contacto comigo!
+                <p class="section-subtitle">
+                    Estou aberto a novas oportunidades, colaborações e projetos freelance.
+                    Respondo normalmente em 24h.
                 </p>
 
                 <div class="contacto-grid">
-                    <div class="contacto-card">
+                    <a href="mailto:pedrofirminoafonso25@gmail.com" class="contacto-card">
                         <div class="contacto-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <h3>E-mail</h3>
-                        <a href="mailto:pedrofirminoafonso25@gmail.com" class="contacto-link">
-                            pedrofirminoafonso25@gmail.com
-                        </a>
-                    </div>
+                        <span class="contacto-link">pedrofirminoafonso25@gmail.com</span>
+                    </a>
 
-                    <div class="contacto-card">
+                    <a href="tel:+244930488796" class="contacto-card">
                         <div class="contacto-icon">
                             <i class="fas fa-phone"></i>
                         </div>
                         <h3>Telefone</h3>
-                        <a href="tel:+244930488796" class="contacto-link">930 488 796</a>
-                        <span class="contacto-small">ou</span>
-                        <a href="tel:+244930059177" class="contacto-link">930 059 177</a>
-                    </div>
+                        <span class="contacto-link">930 488 796</span>
+                        <span class="contacto-small">ou 930 059 177</span>
+                    </a>
 
-                    <div class="contacto-card">
-                        <div class="contacto-icon">
-                            <i class="fab fa-instagram"></i>
-                        </div>
-                        <h3>Instagram</h3>
-                        <a href="https://www.instagram.com/pedrofirminoafonso/" target="_blank" class="contacto-link">
-                            @pedrofirminoafonso
-                        </a>
-                    </div>
-
-                    <div class="contacto-card">
+                    <a href="https://github.com/pedro-pfa" target="_blank" rel="noopener" class="contacto-card">
                         <div class="contacto-icon">
                             <i class="fab fa-github"></i>
                         </div>
                         <h3>GitHub</h3>
-                        <a href="https://github.com/pedrofirminoafonso25-prog" target="_blank" class="contacto-link">
-                            github.com/pedrofirminoafonso25-prog
-                        </a>
-                    </div>
+                        <span class="contacto-link">github.com/pedro-pfa</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/pedrofirminoafonso/" target="_blank" rel="noopener" class="contacto-card">
+                        <div class="contacto-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3>Instagram</h3>
+                        <span class="contacto-link">@pedrofirminoafonso</span>
+                    </a>
+                </div>
+
+                <div class="contacto-cta">
+                    <p>Preferes falar diretamente?</p>
+                    <a href="mailto:pedrofirminoafonso25@gmail.com" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i> Enviar E-mail
+                    </a>
                 </div>
             </div>
         </section>
@@ -414,10 +637,10 @@
                 Feito com <i class="fas fa-heart footer-heart"></i> em Angola
             </p>
             <div class="footer-social">
-                <a href="https://github.com/pedrofirminoafonso25-prog" target="_blank" aria-label="GitHub">
+                <a href="https://github.com/pedro-pfa" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://www.instagram.com/pedrofirminoafonso/" target="_blank" aria-label="Instagram">
+                <a href="https://www.instagram.com/pedrofirminoafonso/" target="_blank" rel="noopener" aria-label="Instagram">
                     <i class="fab fa-instagram"></i>
                 </a>
                 <a href="mailto:pedrofirminoafonso25@gmail.com" aria-label="E-mail">
@@ -426,6 +649,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Botão voltar ao topo -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <!-- ========================================== -->
     <!-- SCRIPTS                                    -->
